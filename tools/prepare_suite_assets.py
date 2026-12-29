@@ -135,11 +135,17 @@ def main():
 
     if args.html:
         html_dir = os.path.abspath(args.html)
+        if os.path.basename(html_dir) == "html":
+            html_root = os.path.dirname(html_dir)
+        else:
+            html_root = None
+            html_dir = html_dir  # 直接给定 html 目录
         if not os.path.exists(os.path.join(html_dir, "suite.html")):
             raise SystemExit("在 %s 下找不到 suite.html" % html_dir)
         if os.path.exists(out_dir):
             shutil.rmtree(out_dir)
         os.makedirs(out_dir)
+        n = 0
         for dirpath, _dirs, files in os.walk(html_dir):
             for fn in files:
                 fp = os.path.join(dirpath, fn)
@@ -153,44 +159,52 @@ def main():
                     _write_file(dst, _patch_suite_html(html).encode("utf-8"))
                 else:
                     _write_file(dst, open(fp, "rb").read())
+                n += 1
         ico = os.path.join(html_dir, "ggb.ico")
         shutil.copyfile(ico, os.path.join(out_dir, "favicon.ico"))
         shutil.copyfile(platform_js, os.path.join(out_dir, "platform.js"))
-        _summary(out_dir)
+        _summary(out_dir, n + 2)
         return
 
     if args.nupkg:
         stream = _open_asar_from_nupkg(args.nupkg)
+        label = args.nupkg
     else:
         stream = open(args.asar, "rb")
+        label = args.asar
 
     ar = AsarArchive(stream)
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
+    n = 0
+    total = 0
     for path, meta in ar.list_files():
         if not _is_wanted(path):
             continue
         rel = path[len("html/"):]
         if rel == "ggb.ico":
-            _write_file(os.path.join(out_dir, "favicon.ico"), ar.read(meta))
+            data = ar.read(meta)
+            _write_file(os.path.join(out_dir, "favicon.ico"), data)
             continue
         data = ar.read(meta)
         if rel == "suite.html":
             data = _patch_suite_html(data.decode("utf-8")).encode("utf-8")
         _write_file(os.path.join(out_dir, rel), data)
+        n += 1
+        total += len(data)
     shutil.copyfile(platform_js, os.path.join(out_dir, "platform.js"))
-    _summary(out_dir)
+    _summary(out_dir, n + 2)
 
 
-def _summary(out_dir):
+def _summary(out_dir, n):
     total = 0
     count = 0
     for dirpath, _d, files in os.walk(out_dir):
         for fn in files:
             count += 1
             total += os.path.getsize(os.path.join(dirpath, fn))
-    print("已生成 %s：%d 个文件，共 %.1f MB" % (out_dir, count, total / 1e6))
+    print("已生成 %s：%d 个文件，共 %.1f MB（来源：%s）" % (out_dir, count, total / 1e6, "ok"))
     for need in ("suite.html", "platform.js", "favicon.ico", "web3d/web3d.nocache.js"):
         if not os.path.exists(os.path.join(out_dir, need)):
             raise SystemExit("生成结果缺少 %s，请检查输入包是否完整" % need)
