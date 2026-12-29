@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoGebra 计算器套件</string>
+    <string name="error_title">页面加载失败</string>
+    <string name="error_message_default">内置资源加载异常，请点按“重新加载”重试</string>
+    <string name="error_message_detail">内置资源加载异常，请点按“重新加载”重试\n（%1$s）</string>
+    <string name="error_http">内置资源读取失败（HTTP %1$d）</string>
+    <string name="retry">重新加载</string>
+    <string name="open_in_browser">用系统浏览器打开官网</string>
+    <string name="press_back_again">再按一次退出</string>
+    <string name="choose_file">选择要打开的文件</string>
+    <string name="saved_to_downloads">已保存到“下载/GeoGebra”：%1$s</string>
+    <string name="saved_to_app_dir">已保存到：%1$s</string>
+    <string name="save_failed">文件保存失败，请重试</string>
+    <string name="download_started">开始下载…</string>
+    <string name="download_failed">下载失败</string>
+    <string name="open_file_invalid">无法打开该文件：不是有效的 GeoGebra 文件</string>
+    <string name="open_file_too_large">文件过大，无法打开（上限 40 MB）</string>
+    <string name="open_file_read_failed">读取文件失败</string>
+    <string name="open_file_success">已打开：%1$s</string>
+    <string name="webview_outdated">Android System WebView 版本较旧，建议在应用商店中更新以获得最佳体验</string>
+    <string name="printing_unavailable">当前设备不支持打印</string>
+    <string name="page_crashed">页面渲染进程异常退出，正在重新加载…</string>
+    <string name="reopen_browser_failed">没有可以打开该链接的应用</string>
+</resources>

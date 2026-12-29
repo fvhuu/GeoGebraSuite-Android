@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoGebra Calculator Suite</string>
+    <string name="error_title">Page failed to load</string>
+    <string name="error_message_default">Built-in resources failed to load. Tap Reload to try again</string>
+    <string name="error_message_detail">Built-in resources failed to load. Tap Reload to try again\n(%1$s)</string>
+    <string name="error_http">Built-in resource failed to load (HTTP %1$d)</string>
+    <string name="retry">Reload</string>
+    <string name="open_in_browser">Open official website in browser</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="choose_file">Choose a file to open</string>
+    <string name="saved_to_downloads">Saved to Downloads/GeoGebra: %1$s</string>
+    <string name="saved_to_app_dir">Saved to: %1$s</string>
+    <string name="save_failed">Failed to save file. Please try again</string>
+    <string name="download_started">Downloading…</string>
+    <string name="download_failed">Download failed</string>
+    <string name="open_file_invalid">Cannot open file: not a valid GeoGebra file</string>
+    <string name="open_file_too_large">File is too large to open (limit 40 MB)</string>
+    <string name="open_file_read_failed">Failed to read file</string>
+    <string name="open_file_success">Opened: %1$s</string>
+    <string name="webview_outdated">Android System WebView is outdated. Please update it in the app store for the best experience</string>
+    <string name="printing_unavailable">Printing is not supported on this device</string>
+    <string name="page_crashed">The page crashed. Reloading…</string>
+    <string name="reopen_browser_failed">No app can open this link</string>
+</resources>

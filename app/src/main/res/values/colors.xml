@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ggb_primary">#6557D2</color>
+    <color name="ggb_primary_dark">#4B3FC4</color>
+    <color name="ggb_accent">#FFC94D</color>
+    <color name="ggb_bg">#FFFFFFFF</color>
+    <color name="ggb_error_bg">#FFF7F7FB</color>
+    <color name="ggb_text_primary">#FF1F1F27</color>
+    <color name="ggb_text_secondary">#FF6B6B7B</color>
+</resources>
